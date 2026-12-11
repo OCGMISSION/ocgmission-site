@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sIapgUXOBH5j9ET242gmRlYReZVI+nlrWtRfvhb6DyY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z0NA+e/SmjxHnfojku/0OrFxOJ2dapL65MuuaAEa+Fg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our Church Global Mission</title>
@@ -68,7 +68,7 @@ header{position:sticky;top:0;z-index:10;background:var(--teal);color:#fff}
 :root[data-theme=dark] .votd cite{color:var(--gold)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .votd cite{color:var(--gold)}}
 .votd .date{color:var(--soft);font-size:15px;margin:14px auto 0}
-main{display:flex;flex-direction:column}#daily-verse{order:-1} /* ministries */
+main{display:flex;flex-direction:column}#daily-verse{order:-1} .votd .expl{margin:22px auto 0;padding:22px clamp(18px,4vw,36px);text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:14px}.votd .expl h3{font-size:22px;margin:0 0 .4em;color:var(--teal)}.votd #votd-expl{margin:0;max-width:none;white-space:pre-line;font-size:18px;line-height:1.7} /* ministries */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:32px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;text-decoration:none;display:block;transition:transform .2s,box-shadow .2s}
 a.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(14,74,79,.15)}
@@ -193,7 +193,7 @@ footer a{text-decoration:none}
       <p id="votd-text">For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.</p>
       <cite id="votd-ref">John 3:16</cite>
     </blockquote>
-    <p class="date" id="votd-date"></p>
+    <p class="date" id="votd-date"></p><div class="expl" id="votd-expl-box" hidden><h3>Explanation</h3><p id="votd-expl"></p></div>
   </div>
 </section>
 
@@ -331,7 +331,7 @@ links.addEventListener('click', e => { if (e.target.tagName === 'A') { links.cla
 // Verse of the Day: read from verse.txt (last line = reference, lines above = verse)
 const vDate = document.getElementById('votd-date');
 vDate.textContent = new Date().toLocaleDateString('en-SG', {weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'Asia/Singapore'});
-fetch('verse.txt', {cache:'no-cache'}).then(r => r.ok ? r.text() : '').then(txt => {
+fetch('verse.txt', {cache:'no-cache'}).then(r => r.ok ? r.text() : '').then(txt => { const NL = String.fromCharCode(10), all = txt.split(NL), cut = all.findIndex(l => l.trim() === '---'), ex = cut < 0 ? '' : all.slice(cut + 1).join(NL).trim(); if (cut >= 0) txt = all.slice(0, cut).join(NL); document.getElementById('votd-expl').textContent = ex.slice(0, 4000); document.getElementById('votd-expl-box').hidden = !ex;
   const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   if (lines.length < 2) return;
   const ref = lines.pop().slice(0, 120), verse = lines.join('\n').slice(0, 1200);
